@@ -1,0 +1,24 @@
+name: Deploy Automatico PortfolioHUB
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pegando o codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurando o GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Subindo os arquivos do site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Colocando o site no ar!
+        id: deployment
+        uses: actions/deploy-pages@v4
